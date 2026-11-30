@@ -1,0 +1,20 @@
+<h2 id="title"><span i18n="Steps for elicitation Task: XXX">Steps for elicitation Task</span> <span id="task-name">{{task_name}}</span></h2>
+
+<lib-wait *ngIf="!root"></lib-wait>
+<div *ngIf="root" id="steps">
+  <app-admin-task-step
+    [step]="root"
+    [root]="root"
+    [transcriptAttributes]="transcriptAttributes"
+    [participantAttributes]="participantAttributes"
+    [baseUrl]="baseUrl"
+    [stimuli]="stimuli"
+    (stepChanged)="onChange($event)"></app-admin-task-step>
+  <div class="controls">
+    <lib-button *ngIf="changed"
+                action="save"
+                (press)="save()"
+                [processing]="saving"
+                i18n-title title="Save"></lib-button>
+  </div>
+</div>

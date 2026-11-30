@@ -23,6 +23,7 @@
 package nzilbb.labbcat.server.api.elicit;
 
 import java.sql.*;
+import java.util.Optional;
 import java.util.function.Consumer;
 import javax.json.Json;
 import javax.json.JsonArrayBuilder;
@@ -54,12 +55,12 @@ import nzilbb.labbcat.server.api.RequestParameters;
  *  </p>
  * @author Robert Fromont
  */
-public class Steps extends APIRequestHandler { // TODO automated tests
+public class Task extends APIRequestHandler { // TODO automated tests
   
   /**
    * Constructor
    */
-  public Steps() {
+  public Task() {
   } // end of constructor
   
   /**
@@ -95,13 +96,17 @@ public class Steps extends APIRequestHandler { // TODO automated tests
               int taskId = rsTask.getInt("task_id");
               JsonObjectBuilder model = Json.createObjectBuilder()
                 .add("task_id", rsTask.getInt("task_id"))
-                .add("task_name", rsTask.getString("task_name"))
-                .add("description", rsTask.getString("description"))
-                .add("corpus", rsTask.getString("corpus"))
-                .add("transcriptType", rsTask.getString("transcriptType"))
-                .add("preamble", rsTask.getString("preamble"))
-                .add("consent", rsTask.getString("consent"))
-                .add("endUrl", rsTask.getString("endUrl"));
+                .add("task_name", Optional.ofNullable(
+                       rsTask.getString("task_name")).orElse(""))
+                .add("description", Optional.ofNullable(
+                       rsTask.getString("description")).orElse(""))
+                .add("corpus", Optional.ofNullable(rsTask.getString("corpus")).orElse(""))
+                .add("transcriptType", Optional.ofNullable(
+                       rsTask.getString("transcriptType")).orElse(""))
+                .add("preamble", Optional.ofNullable(
+                       rsTask.getString("preamble")).orElse(""))
+                .add("consent", Optional.ofNullable(rsTask.getString("consent")).orElse(""))
+                .add("endUrl", Optional.ofNullable(rsTask.getString("endUrl")).orElse(""));
                 
               try (PreparedStatement sqlTopSteps = db.prepareStatement(
                      "SELECT * FROM elicitation_step"
@@ -146,11 +151,11 @@ public class Steps extends APIRequestHandler { // TODO automated tests
                     setAttributeDefinition(
                       step, rsSteps.getString("attribute"), taskId, sqlField,
                       sqlFieldOptions);
-                    steps.add(step);
                     JsonArrayBuilder children = getChildSteps(
                       taskId, rsSteps.getInt("step_id"), sqlChildSteps, sqlField,
                       sqlFieldOptions);
                     if (children != null) step.add("steps", children);
+                    steps.add(step);
                   } // next phase group
                 } // rs.close
                 model.add("steps", steps);
@@ -344,6 +349,7 @@ public class Steps extends APIRequestHandler { // TODO automated tests
     boolean thereWereSteps = false;
     try (ResultSet rs = sqlChildSteps.executeQuery()) {
       while (rs.next()) {
+        thereWereSteps = true;
         JsonObjectBuilder step = ObjectFromResultSet(rs);
         setAttributeDefinition(
           step, rs.getString("attribute"), taskId, sqlField, sqlFieldOptions);

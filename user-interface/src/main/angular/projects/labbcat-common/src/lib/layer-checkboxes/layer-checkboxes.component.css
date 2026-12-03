@@ -77,6 +77,11 @@ fieldset {
         cursor: help;
     }
 }
+.layer-id > span {
+    text-decoration: underline 0.1em var(--theme-text-color) dotted;
+    text-underline-offset: 0.15em;
+    cursor: help;
+}
 .layer-count span:before {
     margin-left: 0.2rem;
     content: '(';

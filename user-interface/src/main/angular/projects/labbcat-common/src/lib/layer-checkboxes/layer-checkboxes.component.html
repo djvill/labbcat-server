@@ -169,7 +169,7 @@
             <td *ngIf="displayIcons && includeDataType"
                 class="data-type"
                 i18n-title="Layer data types"
-                [title]="'Data type: ' + (['turn','utterance'].includes(layer.id) ? 'Timing-only' : layer.subtype=='X' ? 'Tree' : layer.type=='ipa' ? 'Phonological' : layer.type=='string' ? 'Text' : layer.type=='number' ? 'Numeric' : 'file')">
+                [title]="'Data type: ' + (['turn','utterance'].includes(layer.id) ? 'Timing-only' : layer.subtype=='X' ? 'Tree' : layer.type=='ipa' ? 'Phonological' : layer.type=='string' ? 'Text' : layer.type=='number' ? 'Numeric' : 'file') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img [src]="imagesLocation+'/data-type-'+(['turn','utterance'].includes(layer.id) ? 'timing-only' : layer.subtype=='X' ? 'tree' : layer.type=='ipa' ? 'phonological' : layer.type=='string' ? 'text' : layer.type=='number' ? 'numeric' : layer.type)+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'"
                    [alt]="['turn','utterance'].includes(layer.id) ? '⌚' : layer.subtype=='X' ? '🌲' : layer.type=='ipa' ? '/ʒ/' : layer.type=='string' ? 'ab' : layer.type=='number' ? '12' : '?'"
                    (click)="handleCheckbox(layer.id)">
@@ -177,7 +177,7 @@
             <td *ngIf="displayIcons && includeAlignment"
                 class="alignment"
                 i18n-title="Layer alignment descriptions"
-                [title]="'Alignment: ' + (['turn','word','segment'].includes(layer.id) && spoofAlignment ? 'Complete interval' : layer.alignment==2? 'Sub-interval' :layer.alignment==1? 'Timepoint' : 'Complete interval')">
+                [title]="'Alignment: ' + (['turn','word','segment'].includes(layer.id) && spoofAlignment ? 'Complete interval' : layer.alignment==2? 'Sub-interval' :layer.alignment==1? 'Timepoint' : 'Complete interval') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img [src]="imagesLocation+'/alignment-'+(['turn','word','segment'].includes(layer.id) && spoofAlignment ? 0 : layer.alignment)+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'"
                    [alt]="['turn','word','segment'].includes(layer.id) && spoofAlignment ? '[🏷]' : layer.alignment==2? '[↔]' :layer.alignment==1? '[📌]' : '[🏷]' "
                    (click)="handleCheckbox(layer.id)">
@@ -185,11 +185,11 @@
             <td *ngIf="displayIcons && includeVerticalPeers"
                 class="vertical-peers"
                 i18n-title="Layer vertical peer descriptions"
-                [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False')">
+                [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img *ngIf="layer.peersOverlap"
                    [src]="imagesLocation + '/vertical-peers'+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'" 
                    alt="[|=]"
-                   i18n-title title="Allows vertical peers: True"
+                   i18n-title title="Allows vertical peers: True{{annotationCounts[layer.id] == 0 ? ' (empty layer)' : ''}}"
                    (click)="handleCheckbox(layer.id)">
             </td>
             <td class="layer-id"
@@ -278,7 +278,7 @@
             <td *ngIf="displayIcons && includeDataType"
                 class="data-type"
                 i18n-title="Layer data types"
-                [title]="'Data type: ' + (['turn','utterance'].includes(layer.id) ? 'Timing-only' : layer.subtype=='X' ? 'Tree' : layer.type=='ipa' ? 'Phonological' : layer.type=='string' ? 'Text' : layer.type=='number' ? 'Numeric' : 'file')">
+                [title]="'Data type: ' + (['turn','utterance'].includes(layer.id) ? 'Timing-only' : layer.subtype=='X' ? 'Tree' : layer.type=='ipa' ? 'Phonological' : layer.type=='string' ? 'Text' : layer.type=='number' ? 'Numeric' : 'file') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img [src]="imagesLocation+'/data-type-'+(['turn','utterance'].includes(layer.id) ? 'timing-only' : layer.subtype=='X' ? 'tree' : layer.type=='ipa' ? 'phonological' : layer.type=='string' ? 'text' : layer.type=='number' ? 'numeric' : layer.type.replace('/','-'))+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'"
                    [alt]="['turn','utterance'].includes(layer.id) ? '⌚' : layer.subtype=='X' ? '🌲' : layer.type=='ipa' ? '/ʒ/' : layer.type=='string' ? 'ab' : layer.type=='number' ? '12' : '?'"
                    (click)="handleCheckbox(layer.id)">
@@ -286,7 +286,7 @@
             <td *ngIf="displayIcons && includeAlignment"
                 class="alignment"
                 i18n-title="Layer alignment descriptions"
-                [title]="'Alignment: ' + (['turn','word','segment'].includes(layer.id) && spoofAlignment ? 'Complete interval' : layer.alignment==2? 'Sub-interval' :layer.alignment==1? 'Timepoint' : 'Complete interval')">
+                [title]="'Alignment: ' + (['turn','word','segment'].includes(layer.id) && spoofAlignment ? 'Complete interval' : layer.alignment==2? 'Sub-interval' :layer.alignment==1? 'Timepoint' : 'Complete interval') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img [src]="imagesLocation+'/alignment-'+(['turn','word','segment'].includes(layer.id) && spoofAlignment ? 0 : layer.alignment)+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'"
                    [alt]="['turn','word','segment'].includes(layer.id) && spoofAlignment ? '[🏷]' : layer.alignment==2? '[↔]' :layer.alignment==1? '[📌]' : '[🏷]' "
                    (click)="handleCheckbox(layer.id)">
@@ -294,11 +294,11 @@
             <td *ngIf="displayIcons && includeVerticalPeers"
                 class="vertical-peers"
                 i18n-title="Layer vertical peer descriptions"
-                [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False')">
+                [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img *ngIf="layer.peersOverlap"
                    [src]="imagesLocation + '/vertical-peers'+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'" 
                    alt="[|=]"
-                   i18n-title title="Allows vertical peers: True"
+                   i18n-title title="Allows vertical peers: True{{annotationCounts[layer.id] == 0 ? ' (empty layer)' : ''}}"
                    (click)="handleCheckbox(layer.id)">
             </td>
             <td class="layer-id"
@@ -386,7 +386,7 @@
             <td *ngIf="displayIcons && includeDataType"
                 class="data-type"
                 i18n-title="Layer data types"
-                [title]="'Data type: ' + (['turn','utterance'].includes(layer.id) ? 'Timing-only' : layer.subtype=='X' ? 'Tree' : layer.type=='ipa' ? 'Phonological' : layer.type=='string' ? 'Text' : layer.type=='number' ? 'Numeric' : 'file')">
+                [title]="'Data type: ' + (['turn','utterance'].includes(layer.id) ? 'Timing-only' : layer.subtype=='X' ? 'Tree' : layer.type=='ipa' ? 'Phonological' : layer.type=='string' ? 'Text' : layer.type=='number' ? 'Numeric' : 'file') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <!-- TODO 
                    Potentially replace layer.subtype=='X' with layer_manager_id=='StanfordParser'
                    Currently, layer.subtype can only be set to X by modifying the MySQL table
@@ -398,7 +398,7 @@
             <td *ngIf="displayIcons && includeAlignment"
                 class="alignment"
                 i18n-title="Layer alignment descriptions"
-                [title]="'Alignment: ' + (['turn','word','segment'].includes(layer.id) && spoofAlignment ? 'Complete interval' : layer.alignment==2? 'Sub-interval' :layer.alignment==1? 'Timepoint' : 'Complete interval')">
+                [title]="'Alignment: ' + (['turn','word','segment'].includes(layer.id) && spoofAlignment ? 'Complete interval' : layer.alignment==2? 'Sub-interval' :layer.alignment==1? 'Timepoint' : 'Complete interval') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img [src]="imagesLocation+'/alignment-'+(['turn','word','segment'].includes(layer.id) && spoofAlignment ? 0 : layer.alignment)+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'"
                    [alt]="['turn','word','segment'].includes(layer.id) && spoofAlignment ? '[🏷]' : layer.alignment==2? '[↔]' :layer.alignment==1? '[📌]' : '[🏷]' "
                    (click)="handleCheckbox(layer.id)">
@@ -406,11 +406,11 @@
             <td *ngIf="displayIcons && includeVerticalPeers"
                 class="vertical-peers"
                 i18n-title="Layer vertical peer descriptions"
-                [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False')">
+                [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img *ngIf="layer.peersOverlap"
                    [src]="imagesLocation + '/vertical-peers'+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'" 
                    alt="[|=]"
-                   i18n-title title="Allows vertical peers: True"
+                   i18n-title title="Allows vertical peers: True{{annotationCounts[layer.id] == 0 ? ' (empty layer)' : ''}}"
                    (click)="handleCheckbox(layer.id)">
             </td>
             <td class="layer-id"
@@ -509,7 +509,7 @@
             <td *ngIf="displayIcons && includeDataType"
                 class="data-type"
                 i18n-title="Layer data types"
-                [title]="'Data type: ' + (['turn','utterance'].includes(layer.id) ? 'Timing-only' : layer.subtype=='X' ? 'Tree' : layer.type=='ipa' ? 'Phonological' : layer.type=='string' ? 'Text' : layer.type=='number' ? 'Numeric' : 'file')">
+                [title]="'Data type: ' + (['turn','utterance'].includes(layer.id) ? 'Timing-only' : layer.subtype=='X' ? 'Tree' : layer.type=='ipa' ? 'Phonological' : layer.type=='string' ? 'Text' : layer.type=='number' ? 'Numeric' : 'file') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img [src]="imagesLocation+'/data-type-'+(['turn','utterance'].includes(layer.id) ? 'timing-only' : layer.subtype=='X' ? 'tree' : layer.type=='ipa' ? 'phonological' : layer.type=='string' ? 'text' : layer.type=='number' ? 'numeric' : layer.type.replace('/','-'))+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'"
                    [alt]="['turn','utterance'].includes(layer.id) ? '⌚' : layer.subtype=='X' ? '🌲' : layer.type=='ipa' ? '/ʒ/' : layer.type=='string' ? 'ab' : layer.type=='number' ? '12' : '?'"
                    (click)="handleCheckbox(layer.id)">
@@ -517,7 +517,7 @@
             <td *ngIf="displayIcons && includeAlignment"
                 class="alignment"
                 i18n-title="Layer alignment descriptions"
-                [title]="'Alignment: ' + (['turn','word','segment'].includes(layer.id) && spoofAlignment ? 'Complete interval' : layer.alignment==2? 'Sub-interval' :layer.alignment==1? 'Timepoint' : 'Complete interval')">
+                [title]="'Alignment: ' + (['turn','word','segment'].includes(layer.id) && spoofAlignment ? 'Complete interval' : layer.alignment==2? 'Sub-interval' :layer.alignment==1? 'Timepoint' : 'Complete interval') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img [src]="imagesLocation+'/alignment-'+(['turn','word','segment'].includes(layer.id) && spoofAlignment ? 0 : layer.alignment)+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'"
                    [alt]="['turn','word','segment'].includes(layer.id) && spoofAlignment ? '[🏷]' : layer.alignment==2? '[↔]' :layer.alignment==1? '[📌]' : '[🏷]' "
                    (click)="handleCheckbox(layer.id)">
@@ -525,11 +525,11 @@
             <td *ngIf="displayIcons && includeVerticalPeers"
                 class="vertical-peers"
                 i18n-title="Layer vertical peer descriptions"
-                [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False')">
+                [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False') + (annotationCounts[layer.id] == 0 ? ' (empty layer)' : '')">
               <img *ngIf="layer.peersOverlap"
                    [src]="imagesLocation + '/vertical-peers'+(this.annotationCounts[layer.id] == 0 ? '-disabled' : '')+'.svg'" 
                    alt="[|=]"
-                   i18n-title title="Allows vertical peers: True"
+                   i18n-title title="Allows vertical peers: True{{annotationCounts[layer.id] == 0 ? ' (empty layer)' : ''}}"
                    (click)="handleCheckbox(layer.id)">
             </td>
             <td class="layer-id"

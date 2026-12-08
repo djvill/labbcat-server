@@ -82,8 +82,10 @@ fieldset {
     text-underline-offset: 0.15em;
     cursor: help;
 }
-.layer-count span:before {
+.layer-count span {
     margin-left: 0.2rem;
+}
+.layer-count span:before {
     content: '(';
 }
 .layer-count span:after {
